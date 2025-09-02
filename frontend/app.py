@@ -2104,7 +2104,7 @@ def create_app():
                             [selected_fish_uuid, fish_radio]
                         )
         
-        with gr.Accordion(("Selected FISH Additional Information"), open=True, visible=True) as acc_fish:
+        with gr.Accordion(("Selected FISH Additional Information"), open=True, visible=False) as acc_fish:
             selected_fish_uuid = gr.Textbox(label="selected_fish_uuid",value=f'nix fish')
         
 
@@ -2113,7 +2113,15 @@ def create_app():
 
 
 
-
+        with gr.Accordion(("System Stats"), open=True) as acc_system_stats:
+            with gr.Accordion(("GPU information"), open=True) as acc_gpu_dataframe:
+                gpu_dataframe = gr.Dataframe()
+            with gr.Accordion(("Disk information"), open=False) as acc_disk_dataframe:
+                disk_dataframe = gr.Dataframe()
+            with gr.Accordion(("vLLM information"), open=False) as acc_vllm_dataframe:
+                vllm_dataframe = gr.Dataframe()
+            with gr.Accordion(("fish information"), open=False) as acc_fish_dataframe:
+                fish_dataframe = gr.Dataframe()
 
 
 
@@ -2140,16 +2148,13 @@ def create_app():
                         with gr.Accordion(("Settings"), open=True, visible=True) as acc_prompt:
 
                             llm_prompt_components = PromptComponents(
-                                vllmcontainer=gr.Radio(["container_vllm_xoo", "container_vllm_oai", "Create New"], value="container_vllm_xoo", show_label=False, info="Select a vllms_prompt or create a new one. Where?"),
-                                port=gr.Slider(1370, 1380, step=1, value=1370, label="port", info=f"Choose a port."),
+                                vllmcontainer=gr.Radio(["container_vllm_xoo", "container_vllm_oai", "Create New"], value="container_vllm_xoo", show_label=False, info="Select a vllms_prompt or create a new one. Where?", visible=False),
+                                port=gr.Slider(1370, 1380, step=1, value=1370, label="port", info=f"Choose a port.", visible=False),
                                 prompt = input_prompt,
                                 top_p=gr.Slider(0.01, 1.0, step=0.01, value=0.95, label="top_p", info=f'Float that controls the cumulative probability of the top tokens to consider'),
                                 temperature=gr.Slider(0.0, 0.99, step=0.01, value=0.8, label="temperature", info=f'Float that controls the randomness of the sampling. Lower values make the model more deterministic, while higher values make the model more random. Zero means greedy sampling'),
                                 max_tokens=gr.Slider(50, 2500, step=25, value=150, label="max_tokens", info=f'Maximum number of tokens to generate per output sequence')
                             )
-                            testtext = gr.Textbox(placeholder="testplaceholder", value="testvalue", show_label=False, autofocus=True)
-                            with gr.Row():
-                                vllmsprompt=gr.Radio(["vLLM1", "vLLM2", "Create New"], value="vLLM1", show_label=False, info="Select a vLLM or create a new one. Where?") 
 
 
         
@@ -2545,20 +2550,7 @@ def create_app():
 
 
 
-        with gr.Accordion(("System Stats"), open=True) as acc_system_stats:
-            
-            with gr.Accordion(("GPU information"), open=True) as acc_gpu_dataframe:
-                gpu_dataframe = gr.Dataframe()
 
-            with gr.Accordion(("Disk information"), open=False) as acc_disk_dataframe:
-                disk_dataframe = gr.Dataframe()
-
-            with gr.Accordion(("vLLM information"), open=False) as acc_vllm_dataframe:
-                vllm_dataframe = gr.Dataframe()
-
-
-            with gr.Accordion(("fish information"), open=False) as acc_fish_dataframe:
-                fish_dataframe = gr.Dataframe()
 
 
 
